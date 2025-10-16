@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-arboard = { version = "3.4.1", features = ["wayland-data-control"] }
-fancy-regex = "0.14.0"
-nu-plugin = "0.105.1"
-nu-protocol = "0.105.1"
+arboard = { version = "3.6.1", features = ["wayland-data-control"] }
+fancy-regex = "0.16.2"
+nu-plugin = "0.108.0"
+nu-protocol = "0.108.0"
