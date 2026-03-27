@@ -4,6 +4,6 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-nu-plugin = "0.108.0"
-nu-protocol = "0.108.0"
+nu-plugin = "0.111.0"
+nu-protocol = "0.111.0"
 scraper = "0.24.0"
