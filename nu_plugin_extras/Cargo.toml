@@ -3,6 +3,10 @@ name = "nu-plugin-extras"
 version = "0.1.0"
 edition = "2021"
 
+[[bin]]
+name = "nu_plugin_extras"
+path = "src/main.rs"
+
 [dependencies]
 fancy-regex = "0.19.1"
 nu-plugin = "0.115.1"

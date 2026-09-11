@@ -3,6 +3,10 @@ name = "nu-plugin-reverse-engineering"
 version = "0.1.0"
 edition = "2021"
 
+[[bin]]
+name = "nu_plugin_reverse_engineering"
+path = "src/main.rs"
+
 [dependencies]
 nu-plugin = "0.115.1"
 nu-protocol = "0.115.1"

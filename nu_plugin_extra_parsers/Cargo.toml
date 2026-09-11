@@ -3,6 +3,10 @@ name = "nu-plugin-extra-parsers"
 version = "0.1.0"
 edition = "2021"
 
+[[bin]]
+name = "nu_plugin_extra_parsers"
+path = "src/main.rs"
+
 [dependencies]
 nu-plugin = "0.115.1"
 nu-protocol = "0.115.1"
