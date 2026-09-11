@@ -62,7 +62,7 @@ impl SimplePluginCommand for StrReplacer {
 
         let replacer = call.req(1)?;
 
-        let result = replace_all(&re, input, |caps: &fancy_regex::Captures| {
+        let result = replace_all(&re, input, |caps: &fancy_regex::Captures<str>| {
             let match_result = get_match_result(&re, caps, input_span);
 
             let result =
@@ -91,7 +91,7 @@ impl SimplePluginCommand for StrReplacer {
 fn replace_all<E>(
     re: &Regex,
     haystack: &str,
-    replacement: impl Fn(&Captures) -> Result<String, E>,
+    replacement: impl Fn(&Captures<str>) -> Result<String, E>,
 ) -> Result<String, E> {
     let mut new = String::with_capacity(haystack.len());
     let mut last_match = 0;

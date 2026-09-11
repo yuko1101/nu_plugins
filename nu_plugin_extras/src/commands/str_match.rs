@@ -53,7 +53,7 @@ impl SimplePluginCommand for StrMatch {
         })?;
 
         let results: Vec<Value> = re
-            .captures_iter(input)
+            .captures_iter(input.as_str())
             .map(|caps| get_match_result(&re, &caps.unwrap(), input_span))
             .collect();
 
@@ -61,7 +61,7 @@ impl SimplePluginCommand for StrMatch {
     }
 }
 
-pub fn get_match_result(re: &Regex, caps: &Captures, span: Span) -> Value {
+pub fn get_match_result(re: &Regex, caps: &Captures<str>, span: Span) -> Value {
     let capture_names = re
         .capture_names()
         .enumerate()
@@ -100,9 +100,12 @@ fn get_match_result_cap(name: impl Into<String>, cap: Match, span: Span) -> Valu
 }
 
 pub fn match_result_type() -> Type {
-    Type::list(Type::Record(Box::new([
-        ("name".into(), Type::String),
-        ("text".into(), Type::String),
-        ("range".into(), Type::Range),
-    ])))
+    Type::list(Type::Record(
+        vec![
+            ("name".into(), Type::String),
+            ("text".into(), Type::String),
+            ("range".into(), Type::Range),
+        ]
+        .into(),
+    ))
 }
